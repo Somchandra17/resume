@@ -22,7 +22,7 @@
 
 - 156 internal findings, FY2025--26 (42 Critical/Blocker, 57 High, 57 Medium) across 10 web, API, and Android cycles, CVSS-to-SLA mapping
 - Built three in-house tools now in team use: a 9-phase Android DAST framework (\~90% less time per app), GQLSweep (170+ GraphQL checks), and a Burp extension for a proprietary mobile protocol
-- Certified CompTIA Security+ (SY0-701) and eWPTXv2; top 1% on TryHackMe; 20+ NCIIPC India responsible-disclosure acknowledgments
+- Certified CompTIA Security+ (SY0-701) and eWPTXv2; top 1% on TryHackMe;#linebreak()20+ NCIIPC India responsible-disclosure acknowledgments. I’m an open-source enthusiast#linebreak()who values useful, tested, maintainable contributions, and I love unslops.
 
 == Technical Skills
 
@@ -42,18 +42,27 @@
   br: [Bengaluru, India],
 )[
 - Reported 156 FY2025--26 VAPT findings across 10 internal cycles on web, API, and Android, including an unauthenticated API, IDOR in billing reports, and a WebSocket leaking live cab location; drove CVSS-to-SLA remediation with engineering; 180 tickets reported, 100+ assigned, about 93% of assigned tickets closed
-- Led root-cause analysis and attack reconstruction for a CI/CD server intrusion, tracing 3 separate attacker visits from on-host artifacts (file read, credential decryption, RCE, root), and wrote the hardening worklist for the rebuilt host
-- Drove credential-exposure response: triaged the leaked secrets into a per-service rotation tracker, checked keys read-only from the owner side, and caught keys reported as rotated that were still live
+- Conducted red team assessments with teammates, finding and fixing 1,000+ issues across public-facing infrastructure, including CVEs and unintentionally exposed websites
+- Rolled out organization-wide Claude controls to reduce the risk of AI agents accidentally publishing to the public internet
+- Helped raise MoveInSync’s SecurityScorecard score from about 70 to about 90
+- Built a pipeline that detects orphaned domains and alerts on upcoming TLS certificate expirations
+- Introduced reverse engineering, binary analysis, and runtime memory analysis into VAPT using REA (Reverse Engineer Anything)
+- Traced three attacker visits during a CI/CD server intrusion (file access, credential decryption, RCE, root) and wrote the hardening plan for the rebuilt host
+- Triaged leaked keys into a per-service rotation tracker and used read-only checks to catch keys marked as rotated that were still live
 - Built a 9-phase Android DAST framework (adb, drozer, apktool) that cut per-app assessment from 1--2 days to under 1 hour (about 90%), and that work contributed to the team declining a paid PortSwigger Burp DAST purchase
 - Built *GQLSweep*, a Burp extension running 170+ automated GraphQL checks across 12 categories from one right-click, surfacing alias-abuse DoS and excessive data exposure later confirmed by an external vendor
-- Owned external VAPT across four vendors and four major cycles (web, Android, iOS, Driver App): false-positive filtering (such as an SSL-pinning bypass that needed a rooted device and did not reproduce on production), compensating controls the vendor accepted, revalidation, and on-time reports for enterprise audits
+- Owned external VAPT across four vendors and four web/mobile cycles; filtered false positives, agreed on compensating controls, and revalidated fixes for enterprise audits
 - Built a Java Burp extension that decodes and re-encodes the Driver App zlib-compressed integer-array protocol, unlocking active testing of that traffic; later ported the extension to the Montoya API
-- Ran the first in-house AI/LLM assessment of an internal chatbot; prompt injection bypassed tool-persona and policy controls, and that work became a reusable method for later assessments
+- Ran the first in-house LLM security assessment, found prompt injection weaknesses in chatbot controls, and documented a repeatable testing method
 - Migrated *Nessus* from Azure Windows to hardened AWS Linux and automated weekly Advanced scans
 - Built *External VAPT to Jira*, which files an external VAPT report into Jira in one click instead of a 4--5 hour manual pass, and does not post until it is approved
 - Built *VAPT Revalidator*, a FastAPI worker that retests IDOR and broken access control through Burp and writes the Jira comment only after a person approves it
-- Manually validated Apache Tomcat CVE-2025-66614 (client-certificate verification bypass) and CVE-2026-24734 (OCSP revocation bypass) on UAT before public nuclei templates existed, and shared the results as a team reference
+- Validated Apache Tomcat CVE-2025-66614 and CVE-2026-24734 in UAT before public Nuclei templates were available
 ]
+
+]
+
+#resume-split()
 
 #cventry(
   tl: [*MoveInSync*],
@@ -61,13 +70,10 @@
   bl: [_Application Security Intern_],
   br: [Bengaluru, India],
 )[
-- Raised critical reflected XSS findings on the transport-management API in internal manual and automated VAPT, and published the report
+- Reported critical reflected XSS on a transport-management API through manual and automated VAPT
 - Escalated critical issues to engineering leads the same day during a production-clone assessment
-- Surfaced a gap on an Employee Experience employee-data call during an authentication retrofit; engineering wrapped the call in authentication
+- Flagged a missing authentication check on an employee-data API; engineering added it
 ]
-]
-
-#resume-split()
 
 #cventry(
   tl: [*Securaeon Initiative*],
@@ -75,7 +81,7 @@
   bl: [_Cyber Security R&D Intern_],
   br: [Remote / Kolkata],
 )[
-- Created security walkthroughs, proof-of-concept material, and practical lab content for upcoming cybersecurity products and courses
+- Created security walkthroughs, proofs of concept, and hands-on labs for cybersecurity products and courses
 ]
 
 #cventry(
@@ -84,7 +90,7 @@
   bl: [_Security Researcher (freelance)_],
   br: [Remote],
 )[
-- Reported web vulnerabilities through open bug bounty programs, and wrote impact, proof of concept, and remediation context for program security teams
+- Reported web vulnerabilities through Bugcrowd with evidence of impact and remediation guidance
 ]
 
 == Projects
@@ -98,16 +104,6 @@
 - Built the public counterpart of the internal Android DAST framework: nine Python phases orchestrating adb, drozer, apktool, and sqlite3
 - Covered exported-component SQL injection and path traversal, SQLite deep-dumps, logcat, heap and /proc maps, ADB backup, manifest review, post-logout re-launch and intent extras, and PII and secret detection
 - Added Frida 17 bypasses for SSL pinning, root detection, and debugger detection, plus an AI-review triage package
-]
-
-#cventry(
-  tl: [*TrashiOS*],
-  tr: [#translate-date(6, 2026)],
-  bl: [#githublink("Somchandra17/TrashiOS")],
-  br: [],
-)[
-- Built the public counterpart of the internal iOS framework: 13-phase SAST and DAST on a USB-connected jailbroken device via libimobiledevice, SSH-over-USB, and Frida/objection
-- Mapped checks to OWASP MASTG and MASVS, from Info.plist and Mach-O through keychain protection class, URL schemes, backup, and pinning and jailbreak, and triaged the AI-ready package from an ETS UAT iOS build
 ]
 
 #cventry(
@@ -126,6 +122,17 @@
   br: [],
 )[
 - Dockerized recon across 17 tools and 10 phases, with resume support and structured JSON so finished tool outputs are skipped on rerun
+]
+
+#cventry(
+  tl: [*Sonic*],
+  tr: [#translate-date(10, 2026) -- #translate-date(11, 2026)],
+  bl: [#githublink("Abhiroop1122/Sonic")],
+  br: [],
+  keep: true,
+)[
+- My first major open-source project: an Android FLAC music player with an album crate and a drag-and-drop 3D turntable (Kotlin, Jetpack Compose)
+- Implemented high-resolution FLAC output and USB DAC diagnostics; shipped signed APKs via GitHub Releases and a custom F-Droid repository
 ]
 
 #cventry(

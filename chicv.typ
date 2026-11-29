@@ -16,7 +16,7 @@
 }
 
 // Extra space between bullets, on top of the line box. Page 1 is the looser zone.
-#let list-gap = (1.16em, 1.85em)
+#let list-gap = (1.02em, 1.12em)
 
 #let rule-stroke = 0.5pt + luma(125)
 
@@ -85,7 +85,7 @@
   let z = zone.get()
   block(
     breakable: not keep,
-    above: if z == 1 { 0.70em } else { 1.15em },
+    above: if z == 1 { 0.70em } else { 0.90em },
     below: if z == 1 { 0.18em } else { 0.28em },
     inset: 0pt,
     {
@@ -130,7 +130,7 @@
   show raw: set text(font: the-font)
   // Page 2 density. `#page-one` overrides paragraph leading for page 1.
   // Bullet gap: tight markup lists ignore `set list(spacing)`, so rebuild them once.
-  set par(leading: 0.65em, spacing: 0.48em, justify: false)
+  set par(leading: 0.55em, spacing: 0.48em, justify: false)
   set list(indent: 0pt, body-indent: 0.45em, spacing: list-gap.at(1))
   show list: it => context {
     if not it.tight {
@@ -159,7 +159,7 @@
     block(
       sticky: true,
       breakable: false,
-      above: if z == 1 { 0.90em } else { 1.35em },
+      above: if z == 1 { 0.90em } else { 1.10em },
       below: if z == 1 { 0.34em } else { 0.50em },
     )[
       #chiline(after: if z == 1 { 0.36em } else { 0.40em })

@@ -16,7 +16,7 @@
 }
 
 // Extra space between bullets, on top of the line box. Page 1 is the looser zone.
-#let list-gap = (1.28em, 1.95em)
+#let list-gap = (1.06em, 1.54em)
 
 #let rule-stroke = 0.5pt + luma(125)
 
@@ -157,7 +157,7 @@
     block(
       sticky: true,
       breakable: false,
-      above: if z == 1 { 1.00em } else { 1.20em },
+      above: if z == 1 { 1.00em } else { 1.04em },
       below: if z == 1 { 0.32em } else { 0.40em },
     )[
       #chiline(after: if z == 1 { 0.22em } else { 0.26em })

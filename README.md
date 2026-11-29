@@ -2,7 +2,7 @@
 
 This is my resume. I'm an application security engineer working on web, API, and mobile (Android/iOS) penetration testing, and I build the Burp extensions and automation that make that testing faster.
 
-I keep three versions with the same content.
+I keep three versions with the same core content.
 
 | File | What it is | When I use it |
 |---|---|---|
