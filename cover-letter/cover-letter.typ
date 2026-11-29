@@ -32,28 +32,17 @@
 
 Dear #if manager != none [#manager] else [Hiring Team],
 
-#if company != none and role != none [
-  I'm applying for the #role role at #company.
-] else if company != none [
-  I'm applying for an application security role at #company.
-] else [
-  I'm applying for an application security role on your team.
+At MoveInSync, I test web apps, APIs, and mobile products and work with engineering to get issues fixed. I joined in March 2024 as an application security intern and moved into my current role as a cyber security engineer in June 2025.
+#if role != none or company != none [
+  I'd like to bring that experience to #if role != none [the #role role] else [an application security role]#if company != none [ at #company].
 ]
-I have spent the last two and a half years at MoveInSync, first as an application security intern and, since June 2025, as a cyber security engineer, testing web, API, and Android/iOS products and building the tools that make that testing faster.
+#if why != none [#why]
 
-In FY2025--26 I reported 156 VAPT findings across 10 internal test cycles, 42 of them Critical, including broken access control, IDOR, and unauthenticated API exposure. I map each finding from CVSS to a fix SLA and follow it through with engineering, and about 93% of the tickets assigned so far are closed. I also run external VAPT with four outside vendors: filtering their false positives, agreeing on compensating controls, and revalidating fixes before enterprise audits.
+In FY2025--26, I reported 156 findings across 10 internal test cycles. I use CVSS to set remediation deadlines with engineering and follow up on fixes. During red-team assessments, my teammates and I found and fixed more than 1,000 issues across public-facing infrastructure, including known vulnerabilities and unintentionally exposed sites. For ongoing monitoring, I built a pipeline that finds orphaned domains and warns us before TLS certificates expire.
 
-Much of my time goes into tooling. I built a 9-phase Android DAST framework that cut per-app testing from 1--2 days to under an hour; GQLSweep, a Burp extension that runs 170+ GraphQL checks from one right-click; and a Burp extension that decodes a proprietary compressed mobile protocol so its traffic can be actively tested. I have published the Android and iOS frameworks as TrashDroid and TrashiOS on GitHub.
+I build tools for the work the team has to repeat. My Android testing framework cut each app assessment from one or two days to under an hour. I published it as #link("https://github.com/Somchandra17/TrashDroid")[TrashDroid] on GitHub. I also wrote GQLSweep, a Burp extension that runs more than 170 GraphQL checks.
 
-I have also led incident response. For a CI/CD server intrusion, I reconstructed the attack from on-host artifacts, traced three separate attacker visits, and wrote the hardening worklist for the rebuilt host. I then drove the credential-exposure response, where read-only checks caught keys that had been reported as rotated but were still live.
-
-Before MoveInSync I did bug bounty and responsible disclosure, with Hall of Fame recognition from Mastercard and Rakuten and 20+ NCIIPC India acknowledgments. I hold eWPTXv2 and CompTIA Security+.
-
-#if why != none [
-  #why
-
-]
-I would welcome the chance to talk about how I can help #if company != none [#company] else [your team] find and fix security issues earlier. My resume is attached, and more of my work is at #link("https://github.com/somchandra17")[github.com/somchandra17].
+I'd welcome a conversation about how I can help #if company != none [#company] else [your team] find security issues earlier and work with engineers to fix them. Thank you for considering my application.
 
 Sincerely,\
 Som Chandra

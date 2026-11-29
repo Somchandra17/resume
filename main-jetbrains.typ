@@ -22,7 +22,7 @@
 
 - 156 internal findings, FY2025--26 (42 Critical/Blocker, 57 High, 57 Medium) across 10 web, API, and Android cycles, CVSS-to-SLA mapping
 - Built three in-house tools now in team use: a 9-phase Android DAST framework (\~90% less time per app), GQLSweep (170+ GraphQL checks), and a Burp extension for a proprietary mobile protocol
-- Certified CompTIA Security+ (SY0-701) and eWPTXv2; top 1% on TryHackMe;#linebreak()20+ NCIIPC India responsible-disclosure acknowledgments. I’m an open-source enthusiast#linebreak()who values useful, tested, maintainable contributions, and I love unslops.
+- CompTIA Security+ (SY0-701) and eWPTXv2 certified; top 1% on TryHackMe; NCIIPC India acknowledged 20+ disclosures. I~bring the same care to open source: tested code people can use and maintain. I love unslops.
 
 == Technical Skills
 
@@ -131,7 +131,7 @@
   br: [],
   keep: true,
 )[
-- My first major open-source project: an Android FLAC music player with an album crate and a drag-and-drop 3D turntable (Kotlin, Jetpack Compose)
+- Designed my first major open-source project end to end in pen.dev: an Android FLAC player with an album crate and a drag-and-drop 3D turntable (Kotlin, Jetpack Compose)
 - Implemented high-resolution FLAC output and USB DAC diagnostics; shipped signed APKs via GitHub Releases and a custom F-Droid repository
 ]
 
@@ -139,7 +139,7 @@
   tl: [*TrashFrame*],
   tr: [#translate-date(6, 2026)],
   bl: [#githublink("Somchandra17/TrashFrame")],
-  br: [#link("https://trash-frame.vercel.app")[trash-frame.vercel.app]],
+  br: [#link("https://frames.somm.tf")[frames.somm.tf]],
 )[
 - Built a Next.js app that turns a Spotify album or song link into a printable poster, with 14 themes and DPI export for real frames
 ]
