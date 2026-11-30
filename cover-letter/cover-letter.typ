@@ -1,4 +1,4 @@
-// Cover letter in the same type as main.pdf.
+// Cover letter set in TeX Gyre Pagella, like the serif resume.
 // Generic build:   typst compile cover-letter.typ Som_Chandra_Cover_Letter.pdf
 // Tailored build:  typst compile cover-letter.typ out.pdf \
 //                    --input company="Acme" --input role="Product Security Engineer" \

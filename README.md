@@ -6,10 +6,10 @@ I keep three versions with the same core content.
 
 | File | What it is | When I use it |
 |---|---|---|
-| `Som_Chandra_Resume.pdf` | Calibri, standard section names, one column | My default for job portals and ATS forms |
+| `Som_Chandra_Resume_ATS.pdf` | Calibri, standard section names, one column | My default for job portals and ATS forms |
 | `Som_Chandra_Resume.docx` | Word source of the PDF above | When a portal asks for a Word file |
-| `main.pdf` | Typst, TeX Gyre Pagella, with a Summary | Email, referrals, and sending straight to a hiring manager |
-| `main-jetbrains.pdf` | `main.pdf` set in JetBrains Mono Nerd Font | Security-focused teams where the look fits |
+| `Som_Chandra_Resume_Serif.pdf` | Typst, TeX Gyre Pagella, with a Summary | Email, referrals, and sending straight to a hiring manager |
+| `Som_Chandra_Resume_JetBrains.pdf` | `Som_Chandra_Resume_Serif.pdf` set in JetBrains Mono Nerd Font | Security-focused teams where the look fits |
 
 I check that all three parse as clean text with pdf-parse, the extractor many ATS checkers use, so no words get glued together.
 
@@ -18,14 +18,15 @@ I check that all three parse as clean text with pdf-parse, the extractor many AT
 The Typst versions need [Typst](https://typst.app) and the fonts they use (TeX Gyre Pagella, JetBrainsMono NF).
 
 ```bash
-typst compile main.typ main.pdf
-typst compile main-jetbrains.typ main-jetbrains.pdf
+typst compile main.typ Som_Chandra_Resume_Serif.pdf
+typst compile main-jetbrains.typ Som_Chandra_Resume_JetBrains.pdf
 ```
 
 I edit the Word version in `Som_Chandra_Resume.docx` and export it with LibreOffice:
 
 ```bash
-soffice --headless --convert-to pdf Som_Chandra_Resume.docx
+soffice --headless --convert-to pdf Som_Chandra_Resume.docx &&
+  mv Som_Chandra_Resume.pdf Som_Chandra_Resume_ATS.pdf
 ```
 
 ## Cover letter
@@ -43,9 +44,9 @@ The date is set when I build it.
 
 ## Files
 
-- `main.typ`, `chicv.typ`: content and style for `main.pdf`
+- `main.typ`, `chicv.typ`: content and style for `Som_Chandra_Resume_Serif.pdf`
 - `main-jetbrains.typ`, `chicv-jetbrains.typ`: the JetBrains Mono variant
-- `cover-letter/cover-letter.typ`: the cover letter, in the same type as `main.pdf`
+- `cover-letter/cover-letter.typ`: the cover letter, set in TeX Gyre Pagella
 
 ## Contact
 
